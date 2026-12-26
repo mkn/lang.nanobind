@@ -4,10 +4,14 @@ name: lang.nanobind
 parent: lib
 
 profile:
+# free threaded on a free-threaded Python, from its headers (inc/nanobind_free_threaded.h):
+#  modules built on this take the same header first, -include nanobind_free_threaded.h
 - name: lib
   inc: |
+       inc
        b/include
        b/ext/robin_map/include, 0
+  arg: -include nanobind_free_threaded.h
   src: b/src/nb_combined.cpp
   mod: lang.python3
   mode: static
@@ -16,6 +20,7 @@ profile:
 - name: test
   src: test.cpp
   self: lib
+  arg: -include nanobind_free_threaded.h
   mode: none
   mod: lang.python3 python3.module
   out: my_ext
